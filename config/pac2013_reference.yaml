@@ -1,0 +1,42 @@
+# =====================================================================
+# MODEL C -- RadiaBeam / UCLA 100 kV UED photogun
+#   E. Threlkeld, L. Faillace, S. Boucher, P. Musumeci,
+#   "Innovative Low-Energy Ultra-Fast Electron Diffraction (UED) System",
+#   PAC2013 (Pasadena), TUPSM28, p. 697.
+#
+# The paper states only two dimensions (cathode disc 1 cm diameter, gap
+# "about 1 cm").  Everything else is a reconstruction from Figure 3, whose
+# printed proportions are NOT self-consistent with those two dimensions
+# The holder edge radius
+# is therefore FITTED to reproduce the published E_max / E_cathode ratio.
+# =====================================================================
+model_name: pac2013_radiabeam_gun
+
+voltage_kV: -100.0                        # PUBLISHED: "100 kV photocathode gun"
+gap_mm: PUBLISHED_10.0                    # "a gap (cathode-anode) of about 1cm"
+cathode_flat_radius_mm: PUBLISHED_5.0     # "flat disc with a 1 cm diameter"
+
+reference_E_cathode_MVm: REFERENCE_VALUE_9.8   # "about 9.8 MV/m"
+reference_E_max_MVm: REFERENCE_VALUE_11.8      # "round edge of the holder"
+
+# --- holder (hollow aluminium cylinder) -----------------------------------
+holder_flat_radius_mm: FITTED_11.0        # outer radius of the flat annulus
+holder_edge_radius_mm: FITTED_16.0        # fitted so E(holder edge) = 11.8 MV/m
+# holder_body_radius_mm is derived: holder_flat_radius + holder_edge_radius
+
+# --- grounded stainless-steel vessel / anode ------------------------------
+anode_aperture_radius_mm: ASSUMED_5.0
+anode_thickness_mm: ASSUMED_8.0
+anode_edge_radius_mm: ASSUMED_3.0
+chamber_radius_mm: ASSUMED_50.0
+beampipe_radius_mm: ASSUMED_15.0
+beampipe_end_z_mm: ASSUMED_60.0
+upstream_truncation_z_mm: ASSUMED_-60.0
+
+# --- Macor insulating cone ------------------------------------------------
+include_macor_cone: 1
+macor_thickness_mm: ASSUMED_12.0
+macor_relative_permittivity: TO_BE_CONFIRMED_6.03   # Corning MACOR datasheet
+
+gap_mesh_mm: 0.0
+electrode_mesh_mm: 0.0

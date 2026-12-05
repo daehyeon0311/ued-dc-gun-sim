@@ -1,0 +1,17 @@
+SYNTHETIC test fixture in the layout of a Poisson Superfish SF7 line-plot
+output file (OUTSF7.TXT).  The numbers are made up: a uniform 8.77193 MV/m
+field (100 kV across 11.4 mm) sampled at five points.  Not program output.
+
+Electric fields along a straight line with end points at:
+(R1,Z1) = (0.0,0.0)
+(R2,Z2) = (0.0,11.4)
+Number of increments:   4
+
+      R             Z              Er            Ez            |E|           V
+    (mm)          (mm)           (V/cm)        (V/cm)        (V/cm)         (V)
+   0.00000       0.00000      0.000000E+00 -8.771930E+04  8.771930E+04 -1.000000E+05
+   0.00000       2.85000      0.000000E+00 -8.771930E+04  8.771930E+04 -7.500000E+04
+   0.00000       5.70000      0.000000E+00 -8.771930E+04  8.771930E+04 -5.000000E+04
+   0.00000       8.55000      0.000000E+00 -8.771930E+04  8.771930E+04 -2.500000E+04
+   0.00000       11.4000      0.000000E+00 -8.771930E+04  8.771930E+04  0.000000E+00
+Interpolated fields have been written to Tablplot input file SYNTH1.TBL.

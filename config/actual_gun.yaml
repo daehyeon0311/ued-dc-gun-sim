@@ -1,0 +1,68 @@
+# =====================================================================
+# MODEL D -- the home keV-UED 100 kV dc photocathode gun  (OUR hardware)
+# =====================================================================
+# HOW TO USE THIS FILE
+#   Every entry tagged TO_BE_MEASURED_ or TO_BE_CONFIRMED_ is a PLACEHOLDER.
+#   The number after the tag is a working default chosen so the model runs and
+#   is physically sensible -- it is NOT a dimension of the real gun.
+#   When the mechanical drawing / CAD arrives, replace the whole string with a
+#   plain number, e.g.
+#            cathode_flat_radius_mm: TO_BE_MEASURED_5.0
+#       ->   cathode_flat_radius_mm: 4.75
+#   and re-run.  Nothing else has to change.
+#
+#   DESIGN_INPUT (a plain number) = a requirement or a deliberate choice, not
+#   a measurement.
+# =====================================================================
+model_name: home_ued_100kV_dc_photogun
+
+# ---------------------------------------------------------------- operating
+voltage_kV: -100.0                 # nominal cathode potential (DESIGN_INPUT)
+                                   # HV supply maximum is 120 kV -> see sweep
+target_cathode_field_MVm: 10.0     # design requirement
+vacuum_relative_permittivity: 1.0
+
+# ------------------------------------------------------------ diode geometry
+gap_mm: 11.4                       # DESIGN_INPUT, taken from the Eindhoven
+                                   # reference gun as the starting point
+cathode_flat_radius_mm:      TO_BE_MEASURED_5.0
+cathode_holder_radius_mm:    TO_BE_MEASURED_11.0
+cathode_edge_radius_mm:      TO_BE_MEASURED_2.0
+cathode_holder_length_mm:    TO_BE_MEASURED_25.0
+hv_stalk_radius_mm:          TO_BE_MEASURED_15.0
+
+anode_aperture_radius_mm: 8.0      # DESIGN_INPUT (known: 16 mm dia. aperture)
+anode_thickness_mm:          TO_BE_MEASURED_8.0
+anode_edge_radius_mm:        TO_BE_MEASURED_1.0
+
+# ------------------------------------------------------------ vacuum chamber
+chamber_radius_mm:           TO_BE_MEASURED_60.0
+chamber_length_mm:           TO_BE_MEASURED_200.0
+beampipe_radius_mm:          TO_BE_MEASURED_19.0
+beampipe_end_z_mm:           TO_BE_MEASURED_60.0
+upstream_truncation_z_mm:    TO_BE_MEASURED_-90.0
+
+# --------------------------------------------------------- ceramic insulator
+include_ceramic_insulator: 1
+ceramic_insulator_z_mm:            TO_BE_MEASURED_-70.0   # downstream face
+ceramic_insulator_thickness_mm:    TO_BE_MEASURED_15.0
+ceramic_relative_permittivity:     TO_BE_CONFIRMED_9.4    # alumina Al2O3 ~9.4;
+                                   # use 6.03 for Macor, 3.2 for PEEK -- the
+                                   # actual insulator material is unconfirmed
+
+# ------------------------------------------------------------------ meshing
+gap_mesh_mm: 0.0                   # 0 -> FEMM automesh (overridden by scripts)
+electrode_mesh_mm: 0.0
+
+# ------------------------------------------------- cathode electrode shaping
+# 'flat'   : flat holder face + rim fillet  (the baseline; what a plain
+#            replaceable-cathode holder looks like)
+# 'shaped' : Eindhoven-style large spherical nose blending into a shallow
+#            cone -- no rim, therefore no rim field concentration.
+#            Set this to compare the two options; see the sweep results.
+cathode_profile_type: flat
+cathode_nose_radius_mm:      DESIGN_INPUT_30.0
+cathode_cone_slope:          DESIGN_INPUT_0.33
+cathode_cone_rmax_mm:        DESIGN_INPUT_30.0
+cathode_shoulder_radius_mm:  DESIGN_INPUT_10.0
+cathode_body_radius_mm:      DESIGN_INPUT_38.0

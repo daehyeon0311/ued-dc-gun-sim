@@ -1,0 +1,23 @@
+# =====================================================================
+# MODEL A -- parallel-plate benchmark
+# Purpose: verify that FEMM's axisymmetric electrostatic solver, our unit
+# handling and our post-processing reproduce the analytic result E = V/d.
+# All values here are DESIGN_INPUT: this is a synthetic test case, not
+# a piece of hardware.
+# =====================================================================
+model_name: benchmark_parallel_plate
+
+voltage_kV: -100.0          # cathode potential; anode and chamber at 0 V
+gap_mm: 11.4                # chosen equal to the Pasmans gap for comparability
+                            # -> analytic E = 100 kV / 11.4 mm = 8.7719 MV/m
+
+plate_radius_mm: 60.0       # >> gap, so the centre is in the uniform region
+plate_thickness_mm: 5.0
+plate_edge_radius_mm: 1.0   # rounded rim; avoids a non-physical sharp-edge
+                            # field singularity at the plate edge
+
+domain_radius_mm: 200.0     # grounded enclosure, far away
+domain_z_pad_mm: 150.0
+
+gap_mesh_mm: 0.0            # 0 -> FEMM automesh; overridden by
+electrode_mesh_mm: 0.0      #      mesh_convergence.py

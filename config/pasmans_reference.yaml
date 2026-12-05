@@ -1,0 +1,74 @@
+# =====================================================================
+# MODEL B -- Eindhoven 100 kV dc photogun diode
+#
+# Primary sources
+#   [1] P. Pasmans et al., Phys. Rev. Accel. Beams 19, 103403 (2016)
+#   [2] T. van Oudheusden, PhD thesis, TU Eindhoven (2010), Sec. 4.2
+#
+# PUBLISHED_        = the number is printed in the text of [1] or [2]
+# FIGURE_DIGITIZED_ = measured by us from Fig. 4.6 / 4.7 of [2] (NOT a stated dim.)
+# ASSUMED_          = our engineering assumption
+#
+# ELECTRODE PROFILE FILES
+#   The 'cad' and 'reconstructed' variants read electrode outlines from CSV
+#   files in profiles/ (format: docs/profiles.md).  The outlines digitised
+#   from the thesis figures are NOT distributed with this repository; the
+#   defaults below point at SYNTHETIC example profiles of similar size, so
+#   those two variants run out of the box but do not reproduce the published
+#   field values.  Drop your own digitised files into profiles/ and change
+#   the four names below to use them.
+# =====================================================================
+model_name: pasmans_eindhoven_diode
+
+cad_cathode_profile: example_cathode_profile.csv
+cad_anode_profile: example_anode_profile.csv
+reconstructed_anode_upstream_profile: example_anode_upstream.csv
+reconstructed_anode_downstream_profile: example_anode_downstream.csv
+
+voltage_kV: -100.0                       # PUBLISHED: "a voltage of -100 kV"
+gap_mm: PUBLISHED_11.4                   # cathode tip -> centre of anode hole
+anode_aperture_radius_mm: PUBLISHED_8.0  # "the radius of that hole is 8.0 mm"
+
+# --- values reported by the two sources, used only for COMPARISON ----------
+reference_E_cathode_MVm: REFERENCE_VALUE_12.3        # [1] "-12.3 MV/m"
+reference_E_cathode_thesis_MVm: REFERENCE_VALUE_11.8 # [2] "118 kV/cm"
+
+# --- 'published' variant: flat plates, the only geometry the numbers imply --
+published_cathode_radius_mm: ASSUMED_25.0
+published_cathode_edge_radius_mm: ASSUMED_3.0
+
+# --- 'reconstructed' variant: electrode shapes digitised from Fig. 4.6 [2] --
+# Fitted to the digitised outline; fit residuals are ~0.03 mm in figure units.
+cathode_nose_radius_mm: FIGURE_DIGITIZED_30.7
+cathode_cone_slope: FIGURE_DIGITIZED_0.3288      # |dz/dr| of the tangent cone
+cathode_cone_rmax_mm: FIGURE_DIGITIZED_31.5
+cathode_shoulder_radius_mm: FIGURE_DIGITIZED_10.0
+cathode_body_radius_mm: FIGURE_DIGITIZED_39.35
+anode_downstream_z_mm: FIGURE_DIGITIZED_18.2
+
+# --- parts of the model that neither source dimensions --------------------
+anode_thickness_mm: ASSUMED_13.0
+anode_edge_radius_mm: ASSUMED_2.0
+chamber_radius_mm: ASSUMED_60.0
+beampipe_radius_mm: FIGURE_DIGITIZED_21.8
+beampipe_end_z_mm: ASSUMED_60.0
+upstream_truncation_z_mm: ASSUMED_-80.0
+
+gap_mesh_mm: 0.0
+electrode_mesh_mm: 0.0
+
+# --- 'cad' variant: profiles digitised from thesis Fig. 4.7, the MECHANICAL
+#     DRAWING.  That figure carries two dimensions ("11,4" = cathode tip to the
+#     centre of the hole, "16" = aperture diameter) which span 40.0 px and
+#     57.0 px, i.e. 0.28500 and 0.28070 mm/px -- isotropic to 1.5 %.
+cad_cathode_rmax_mm: FIGURE_DIGITIZED_37.0
+cad_shoulder_radius_mm: FIGURE_DIGITIZED_6.0
+
+# --- the machined flat at the centre of the cathode -------------------------
+# Pasmans et al., PRAB 19, 103403 (2016), p.5:
+#   "The cathode has a flat circular area in the center with a diameter of 1 mm."
+# mode: none | flush | proud   (see geometry_builder._cad_profiles)
+cathode_centre_flat_radius_mm: PUBLISHED_0.5
+cathode_centre_flat_mode: none
+cathode_flat_edge_radius_mm: ASSUMED_0.002
+cad_nose_radius_mm: FIGURE_DIGITIZED_23.9
